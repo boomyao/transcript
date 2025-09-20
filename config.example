@@ -1,0 +1,33 @@
+# Environment Configuration for Audio Transcription Service
+# Copy this file to config.env and modify as needed
+
+# Whisper Model Configuration
+WHISPER_MODEL=large-v3-turbo
+WHISPER_DEVICE=auto  # auto, cpu, cuda
+
+# Web Interface Configuration
+WEB_HOST=0.0.0.0
+WEB_PORT=8000
+DEBUG_MODE=true
+
+# File Processing Configuration
+MAX_FILE_SIZE_MB=500
+TEMP_DIR=temp
+OUTPUT_DIR=output
+UPLOAD_DIR=uploads
+
+# Logging Configuration
+LOG_LEVEL=INFO
+LOG_DIR=logs
+
+# spaCy Configuration
+SPACY_MODEL=en_core_web_sm
+
+# Learning Configuration
+SENTENCE_DIFFICULTY_EASY=6
+SENTENCE_DIFFICULTY_MEDIUM=12
+SPEECH_RATE_SLOW=2.0
+SPEECH_RATE_NORMAL=4.0
+
+# Optional: OpenAI API Key (if using OpenAI Whisper API instead of local)
+# OPENAI_API_KEY=your_api_key_here
