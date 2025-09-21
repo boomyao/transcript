@@ -5,6 +5,9 @@ import json_repair
 from typing import List, Dict, Any, Optional
 from dataclasses import dataclass, asdict
 
+import logging
+logger = logging.getLogger(__name__)
+
 @dataclass
 class WordTimestamp:
     """Represents a word with its timestamp information."""
@@ -76,7 +79,11 @@ The idea that machines could one day replace human workers has been around since
       response_format={"type": "json_object"},
       extra_body={"chat_template_kwargs": {"enable_thinking": False}}
     )
-    return json_repair.loads(response.choices[0].message.content)
+    try:
+      return json_repair.loads(response.choices[0].message.content)
+    except Exception as e:
+      logger.error(f"Failed to split content: {e}")
+      return [content]
 
   def split_content(self, content):
     """统一执行分割、检查、修复三个步骤"""
