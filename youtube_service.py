@@ -240,7 +240,7 @@ class YouTubeTranscriptionService:
         self.database_service = database_service
         logger.info("YouTube transcription service initialized")
     
-    def transcribe_youtube_url(self, url: str, cleanup: bool = True, divided_action: str = "spacy") -> Dict[str, Any]:
+    def transcribe_youtube_url(self, url: str, cleanup: bool = True, divided_action: str = "timing") -> Dict[str, Any]:
         """
         Download YouTube video, transcribe audio, and save to database.
         
@@ -278,7 +278,7 @@ class YouTubeTranscriptionService:
             try:
                 # Transcribe audio
                 logger.info(f"Transcribing audio: {audio_file_path}")
-                transcription_result = self.transcription_service.transcribe_audio(audio_file_path, use_spacy=divided_action == "spacy")
+                transcription_result = self.transcription_service.transcribe_audio(audio_file_path, chunking=divided_action)
                 
                 # Add video metadata to transcription result
                 transcription_dict = transcription_result.to_dict()

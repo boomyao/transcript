@@ -62,12 +62,12 @@ class TranscriptionService:
         """Load the transcriber model."""
         self.transcriber = Transcriber()
     
-    def transcribe_audio(self, audio_path: str, use_spacy: bool = True, **kwargs) -> TranscriptionResult:
+    def transcribe_audio(self, audio_path: str, chunking: str = "spacy", **kwargs) -> TranscriptionResult:
         start_time = time.time()
         
         try:
             result = self.transcriber.transcribe_audio(audio_path, **kwargs)
-            semantic_chunks = self.spliter.create_semantic_chunks(result, use_spacy=use_spacy)
+            semantic_chunks = self.spliter.create_semantic_chunks(result, chunking)
             
             processing_time = time.time() - start_time
             

@@ -26,7 +26,7 @@ def re_divide_transcription(video_id: str):
     if not result or not result['transcribe_result']:
         print(f"❌ Transcription not found for video ID: {video_id}")
         return False
-    sentences = Spliter().create_semantic_chunks(result['transcribe_result'], use_spacy=False)
+    sentences = Spliter().create_semantic_chunks(result['transcribe_result'], chunking="llm")
     sentences_json = json.dumps([sentence.to_dict() for sentence in sentences])
     database_service.update_transcription(video_id, {'sentences': sentences_json}) # json dump sentences
     print(f"✅ Transcription re-divided!")
